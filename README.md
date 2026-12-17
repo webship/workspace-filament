@@ -1,5 +1,9 @@
 # @webship.co/workspace-filament
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-filament) · [GitHub](https://github.com/webship/workspace-filament) · [Issues](https://github.com/webship/workspace-filament/issues) · [Releases](https://github.com/webship/workspace-filament/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/filament) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Filament for the [Webship Workspace](https://github.com/webship/workspace) dashboard, on top of its
 Laravel plugin ([`@webship.co/workspace-laravel`](https://github.com/webship/workspace-laravel)): a
 builder that makes a real Laravel app with an admin panel in a container — a new app with the panel
@@ -17,7 +21,7 @@ and a starter kit), the accounts are written with its account writer (the passwo
 app's own hasher), and the panel's command line is that plugin's Artisan tool
 (`cmd-tools-laravel-artisan.sh`, with the panel's `make:filament-*` and `filament:*` commands).
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -26,6 +30,8 @@ bash core/scripts/plugins.sh --activate filament --with-needs                   
 bash core/scripts/plugins.sh --install filament                                       # the builder, functions, args, AI items
 bash core/scripts/plugins.sh --configure filament                                     # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require filament --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays. The Laravel plugin
@@ -119,7 +125,6 @@ settings, the builder writes none. A project of the same name is deleted first.
 
 Nothing paid and no account anywhere: the open-source panel from Packagist and its open-source demo
 app.
-
 
 ### Runtimes
 
@@ -280,3 +285,14 @@ After changing a text a person reads, run `WORKSPACE_APP=<core>/core/workspace-a
 ## Sponsor
 
 Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Filament (the build makes them with its own tools).
+
+| User | Role in Filament | What they can do |
+| --- | --- | --- |
+| `administrator` | verified (canAccessPanel) | Uses the panel |
+| `unverified` | not verified | Refused the panel |
+
+Roles as Filament documents them: https://filamentphp.com/docs/4.x/users/overview
